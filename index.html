@@ -1,172 +1,285 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muhammad Ghazanfar Ali — UAV Ground Control Station Software Engineer</title>
-  <meta name="description" content="CV of Muhammad Ghazanfar Ali, UAV ground control station software engineer in Riyadh. Ground-control software, MAVLink, ArduPilot, and payload systems.">
-  <meta name="theme-color" content="#1b3a4b">
-  <link rel="canonical" href="https://ghazanfar373.github.io/">
-  <meta property="og:title" content="Muhammad Ghazanfar Ali — UAV Ground Control Station Software Engineer">
-  <meta property="og:description" content="CV of Muhammad Ghazanfar Ali, UAV ground control station software engineer in Riyadh.">
-  <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://ghazanfar373.github.io/">
+  <meta name="description" content="Muhammad Ghazanfar Ali, UAV ground control station software engineer in Riyadh. Ground-control software, MAVLink, ArduPilot, and payload systems.">
+  <meta name="theme-color" content="#0D0F11">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Muhammad Ghazanfar Ali",
-    "jobTitle": "UAV Ground Control Station Software Engineer",
-    "email": "mailto:net_ali@outlook.com",
-    "telephone": "+966580381134",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Riyadh",
-      "addressCountry": "SA"
-    },
-    "url": "https://ghazanfar373.github.io/",
-    "sameAs": ["https://github.com/Ghazanfar373"]
-  }
-  </script>
 </head>
-<body>
-  <a class="skip" href="#content">Skip to CV</a>
-  <div class="page">
-    <header class="identity">
-      <p class="mark">GA</p>
-      <h1>Muhammad Ghazanfar Ali</h1>
-      <p class="role">UAV Ground Control Station Software Engineer</p>
-      <p class="place">Riyadh, Saudi Arabia</p>
-      <ul class="contact">
-        <li><a href="tel:+966580381134">+966 58 038 1134</a></li>
-        <li><a href="mailto:net_ali@outlook.com">net_ali@outlook.com</a></li>
-        <li><a href="https://github.com/Ghazanfar373">github.com/Ghazanfar373</a></li>
-      </ul>
-      <a class="pdf" href="CV_Muhammad_Ghazanfar_Ali_UAV_GCS_2026.pdf" download>Download PDF</a>
-    </header>
+<body id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
 
-    <main id="content">
-      <section aria-labelledby="profile-heading">
-        <h2 id="profile-heading">Profile</h2>
-        <p class="lead">UAV ground-control software engineer with ten years of experience, from PAC KAMRA Lab in Islamabad (2016–2019) to Serb Advanced Industries in Riyadh (2020–present). Builds ground-control applications in C/C++ — including the UAV Tracker and Planner desktop GCS in Borland C++ — GCS Swarm application in .Net 4.8, Qt/C++ and Electron. Integrates autopilots, sensors, and payloads, and tests with software-in-the-loop and hardware-in-the-loop simulation (JSBSim, X-Plane, FlightGear, and ArduPilot SITL). Assisted development of an autopilot from scratch, and enabled the autopilot feature on the Super Mushshak with Dynon autopilot and Dynon primary flight display. Intensive work on ardupilot, mavlink and Mission Planner customization. Experience with defence-grade long-range RF and mesh-network UAV communications, tactical communications, secure networking, and BVLOS operations. Familiar with STANAG 4586 and NATO interoperability standards, MAVLink v1 and v2, including secure military MAVLink protocols, secure command-and-control architectures, model-based systems engineering (MBSE), and cybersecurity requirements for mission-critical systems.</p>
-      </section>
+  <header class="nav" id="nav">
+    <div class="wrap nav__row">
+      <a class="logo" href="#top" aria-label="Muhammad Ghazanfar Ali — home">
+        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="4">
+            <path d="M6 18V6h12M46 6h12v12M58 46v12H46M18 58H6V46"/>
+          </g>
+          <text x="32" y="40" text-anchor="middle" fill="currentColor" font-family="Unbounded, sans-serif" font-size="18" font-weight="700">GA</text>
+        </svg>
+        <span>ghazanfar ali</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#summary"><span>01</span>Summary</a>
+        <a href="#experience"><span>02</span>Experience</a>
+        <a href="#skills"><span>03</span>Skills</a>
+        <a href="#systems"><span>04</span>Systems</a>
+        <a href="#contact"><span>05</span>Contact</a>
+      </nav>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" onclick="var r=document.documentElement;var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('cv-theme',n)}catch(e){}">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.75"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+      </button>
+    </div>
+    <div class="nav__progress" aria-hidden="true"><span id="progress"></span></div>
+  </header>
 
-      <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Technical skills</h2>
-        <dl class="skills">
-          <div>
-            <dt>GCS and HMI</dt>
-            <dd>UAV Tracker and Planner; C2I System; Custom Mission Planner; .Net and QT/C++ frameworks; Electron; Cesium; HUD/PFD displays; telemetry, tracking, and mission planning. Understanding of HMI for mission-control applications.</dd>
-          </div>
-          <div>
-            <dt>C/C++ and embedded</dt>
-            <dd>Borland C++; Keil Arm, QT/C++, FreeRTOS on ESP32 / STM32, ArduPilot CUAVv5 firmware; UART, I2C, SPI, ADC, PWM; servo and payload control.</dd>
-          </div>
-          <div>
-            <dt>Flight control and payloads</dt>
-            <dd>ArduPilot; assisted autopilot development; MAVLink v2 (standard and custom dialects); pymavlink; Dynon autopilot and Dynon PFD; gimbal and payload control.</dd>
-          </div>
-          <div>
-            <dt>Communications</dt>
-            <dd>Defense-grade long-range RF and mesh-network UAV RF systems, UAV datalinks; tactical communications; secure networking; BVLOS; Ethernet/IP, CAN, UART, SPI, UDP, TCP/WebSocket, and Wi-Fi; publish/subscribe paths between the edge computer, autopilot, and GCS; RSA-based secure MAVLink.</dd>
-          </div>
-          <div>
-            <dt>Standards and security</dt>
-            <dd>STANAG 4586 and NATO interoperability; MAVLink v1 and v2; secure military MAVLink; secure C2 architectures; model-based systems engineering (MBSE); cybersecurity requirements for mission-critical systems.</dd>
-          </div>
-          <div>
-            <dt>Real-time and video</dt>
-            <dd>Onboard tracking and inference; telemetry and video streaming to the ground station; ROS nodes for perception and vehicle commands. Realtime target tracking and locking via vision algorithms on VIM3 Pro.</dd>
-          </div>
-          <div>
-            <dt>Platforms</dt>
-            <dd>Ubuntu/Linux and Windows; NVIDIA Jetson, Khadas VIM3 Pro, and Raspberry Pi as UAV companion computers.</dd>
-          </div>
-          <div>
-            <dt>Hardware integration</dt>
-            <dd>Rugged computing platforms, power systems, operator consoles, and hardware integration with the ground station, autopilot, and payloads.</dd>
-          </div>
-          <div>
-            <dt>Simulation and test</dt>
-            <dd>Software-in-the-loop and hardware-in-the-loop (SITL / HITL); JSBSim, X-Plane, FlightGear; multi-vehicle ArduPilot SITL; Wireshark, Docklight, immersive 3D-stereo fulldome projection.</dd>
-          </div>
-          <div>
-            <dt>Integration</dt>
-            <dd>MAVLink v2 signing (HMAC-SHA256), HTTP/OTA. Engine ECU data integration with MAVLink.</dd>
-          </div>
-          <div>
-            <dt>ECU dashboard</dt>
-            <dd>Developed an ECU dashboard for 125 cc, 178 cc, and 550 cc UAV engines.</dd>
-          </div>
-          <div>
-            <dt>Mission-file security</dt>
-            <dd>Secured mission-file data on the autopilot using RSA encryption.</dd>
-          </div>
-        </dl>
-      </section>
+  <main>
+    <section class="hero wrap" id="hero">
+      <div>
+        <p class="status"><i></i>Ground station · status: online</p>
+        <h1>
+          <span>Muhammad</span>
+          <span>Ghazanfar Ali</span>
+        </h1>
+        <p class="prompt"><b>&gt;</b> UAV Ground Control Station Software Engineer</p>
+        <p class="sub">Ground control · MAVLink · ArduPilot · Payloads</p>
+        <p class="where">Riyadh, Saudi Arabia</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#contact">Get in touch <span>→</span></a>
+          <a class="btn" href="https://github.com/Ghazanfar373">GitHub <span>↗</span></a>
+          <a class="btn" href="CV_Muhammad_Ghazanfar_Ali_UAV_GCS_2026.pdf" download>PDF <span>↓</span></a>
+        </div>
+      </div>
+      <figure class="hud">
+        <svg viewBox="0 0 640 420" role="img" aria-label="Ground station display">
+          <rect width="640" height="420" fill="#101316"/>
+          <g stroke="#2A2F34" stroke-width="1">
+            <path d="M0 210h640M320 0v420"/>
+            <path d="M40 80h560M40 340h560M80 40v340M560 40v340" opacity=".7"/>
+          </g>
+          <path d="M90 250 C 180 180, 260 300, 340 210 S 500 120, 560 190" fill="none" stroke="#FF6A2E" stroke-width="2"/>
+          <circle cx="340" cy="210" r="5" fill="#B6F23A"/>
+          <rect x="318" y="188" width="44" height="44" fill="none" stroke="#B6F23A" stroke-width="1.5"/>
+        </svg>
+        <span class="hud__tag hud__tag--tl">GCS · LIVE</span>
+        <span class="hud__tag hud__tag--tr">MAVLINK v2</span>
+        <span class="hud__tag hud__tag--bl">SYS 42</span>
+        <span class="hud__tag hud__tag--br">SITL</span>
+      </figure>
+    </section>
 
-      <section aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <p>MAVLink · ArduPilot · Qt/C++ · .NET · ROS · Jetson · STANAG 4586 · SITL · ESP32 · Cesium · Mission Planner · QGroundControl ·</p>
+        <p>MAVLink · ArduPilot · Qt/C++ · .NET · ROS · Jetson · STANAG 4586 · SITL · ESP32 · Cesium · Mission Planner · QGroundControl ·</p>
+      </div>
+    </div>
 
-        <article class="role-block">
-          <header class="role-head">
-            <div>
-              <h3>Sr. Software Engineer — UAV Ground Control and Payload Systems</h3>
-              <p class="org">Serb Advanced Industries · Riyadh, Saudi Arabia</p>
-            </div>
-            <p class="when">January 2020 – Present</p>
-          </header>
+    <section class="wrap section" id="summary">
+      <div class="sec-head"><span>01</span><i></i><span>profile</span></div>
+      <h2>Summary</h2>
+      <p class="lead">UAV ground-control software engineer with ten years of experience, from PAC KAMRA Lab in Islamabad to Serb Advanced Industries in Riyadh.</p>
+      <p class="body">Builds ground-control applications in C/C++ — including the UAV Tracker and Planner desktop GCS in Borland C++ — GCS Swarm application in .NET 4.8, Qt/C++ and Electron. Integrates autopilots, sensors, and payloads, and tests with software-in-the-loop and hardware-in-the-loop simulation (JSBSim, X-Plane, FlightGear, and ArduPilot SITL). Assisted development of an autopilot from scratch, and enabled the autopilot feature on the Super Mushshak with Dynon autopilot and Dynon primary flight display. Intensive work on ArduPilot, MAVLink and Mission Planner customization. Experience with defence-grade long-range RF and mesh-network UAV communications, tactical communications, secure networking, and BVLOS operations. Familiar with STANAG 4586 and NATO interoperability standards, MAVLink v1 and v2, including secure military MAVLink protocols, secure command-and-control architectures, model-based systems engineering (MBSE), and cybersecurity requirements for mission-critical systems.</p>
+      <dl class="metrics">
+        <div><dt>10 years</dt><dd>UAV ground-control software</dd></div>
+        <div><dt>2020</dt><dd>Serb Advanced Industries, Riyadh</dd></div>
+        <div><dt>2016</dt><dd>PAC KAMRA, Islamabad</dd></div>
+        <div><dt>2015</dt><dd>BSCS, National Textile University</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section" id="experience">
+      <div class="sec-head"><span>02</span><i></i><span>roles</span></div>
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li class="job job--now">
+          <p class="job__when"><span>January 2020 — present</span><span>Riyadh</span></p>
+          <article class="card">
+            <h3>Sr. Software Engineer — UAV Ground Control and Payload Systems</h3>
+            <p class="org">Serb Advanced Industries</p>
+            <ul>
+              <li><strong>Ground-control software.</strong> Built SERBC2I, GCS software using .NET. Built operator software for live telemetry and flight monitoring: an Electron application with a Cesium map, a Tornado service bridging MAVLink to the web UI, and PySide6/Qt HUD/PFD prototypes, used alongside QGroundControl and Mission Planner.</li>
+              <li><strong>Communications.</strong> Designed one-ground-station / multi-UAV UDP and IP layouts and batched WebSocket plus publish/subscribe paths for telemetry, tracking results, and commands.</li>
+              <li><strong>Long-range links and BVLOS.</strong> Worked with defense-grade long-range RF and mesh-network UAV communication systems, including tactical communications, secure networking, multi-link aggregation, and beyond-visual-line-of-sight operations.</li>
+              <li><strong>RF and datalink integration.</strong> Integrated RF systems, UAV datalinks, modems, antennas, and communication systems with the ground station and the vehicle.</li>
+            </ul>
+            <details>
+              <summary>more</summary>
+              <ul>
+                <li><strong>Hardware integration.</strong> Integrated rugged computing platforms, power systems, and operator consoles, using Ethernet/IP, CAN, UART, and SPI.</li>
+                <li><strong>Autopilot and payload integration.</strong> Integrated NVIDIA Jetson, Khadas VIM3 Pro, and Raspberry Pi companion computers with ArduPilot over MAVLink so tracking outputs can enhance guidance.</li>
+                <li><strong>Embedded C/C++.</strong> Developed an ESP32 companion (MAVLink system id 42, custom SSAU dialect over UART) with MAVLink v2 signing (HMAC-SHA256) and HTTP/OTA firmware update. Interfaced pitot/airspeed (MS4525DO on I2C), IMU and GPS-class sensors on STM32 and ESP32.</li>
+                <li><strong>Real-time video and telemetry.</strong> Ran tracking and model inference on the companion computer, tuned latency and throughput for a stable stream to the GCS, and structured perception, tracking, and vehicle-command interfaces as ROS nodes.</li>
+                <li><strong>Simulation and integration.</strong> Stood up multi-vehicle ArduPilot SITL on Ubuntu and used Wireshark and Docklight to troubleshoot serial, UDP, and hardware/software integration during lab and field network bring-up.</li>
+              </ul>
+            </details>
+            <p class="tags">SERBC2I · MAVLink · Cesium · Jetson · SITL</p>
+          </article>
+        </li>
+        <li class="job">
+          <p class="job__when"><span>2016 — 2019</span><span>Islamabad</span></p>
+          <article class="card">
+            <h3>Software Engineer — Ground Control Software and Autopilot</h3>
+            <p class="org">Pakistan Aeronautical Complex (PAC KAMRA)</p>
+            <ul>
+              <li><strong>UAV Tracker and Planner.</strong> Developed this desktop ground-control application in Borland C++ for UAV tracking and mission planning.</li>
+              <li><strong>Simulation.</strong> Worked on software-in-the-loop and hardware-in-the-loop using JSBSim, X-Plane, and FlightGear.</li>
+              <li><strong>Autopilot.</strong> Assisted development of an autopilot from scratch, together with the ground-control applications used to operate it.</li>
+              <li><strong>Manned aircraft.</strong> Worked with the Dynon autopilot and Dynon primary flight display to enable the autopilot feature on the Super Mushshak.</li>
+            </ul>
+            <p class="tags">Borland C++ · SITL · HITL · Dynon</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap section" id="skills">
+      <div class="sec-head"><span>03</span><i></i><span>stack</span></div>
+      <h2>Technical skills</h2>
+      <div class="skills">
+        <article>
+          <h3>GCS and HMI</h3>
           <ul>
-            <li><strong>Ground-control software.</strong> Built SERBC2I, GCS software using .Net. Built operator software for live telemetry and flight monitoring: an Electron application with a Cesium map, a Tornado service bridging MAVLink to the web UI, and PySide6/Qt HUD/PFD prototypes, used alongside QGroundControl and Mission Planner.</li>
-            <li><strong>Communications.</strong> Designed one-ground-station / multi-UAV UDP and IP layouts (unique endpoints, shared GCS ports, mesh-style communication) and batched WebSocket plus publish/subscribe paths for telemetry, tracking results, and commands.</li>
-            <li><strong>Long-range links and BVLOS.</strong> Worked with defense-grade long-range RF and mesh-network UAV communication systems, including tactical communications, secure networking, multi-link aggregation, and beyond-visual-line-of-sight operations.</li>
-            <li><strong>RF and datalink integration.</strong> Integrated RF systems, UAV datalinks, modems, antennas, and communication systems with the ground station and the vehicle.</li>
-            <li><strong>Hardware integration.</strong> Integrated rugged computing platforms, power systems, and operator consoles, using Ethernet/IP, CAN, UART, and SPI.</li>
-            <li><strong>Autopilot and payload integration.</strong> Integrated NVIDIA Jetson, Khadas VIM3 Pro, and Raspberry Pi companion computers with ArduPilot over MAVLink so tracking outputs can enhance guidance.</li>
-            <li><strong>Embedded C/C++.</strong> Developed an ESP32 companion (MAVLink system id 42, custom SSAU dialect over UART) with MAVLink v2 signing (HMAC-SHA256), HTTP/OTA firmware update. Interfaced pitot/airspeed (MS4525DO on I2C), IMU and GPS-class sensors on STM32 and ESP32.</li>
-            <li><strong>Real-time video and telemetry.</strong> Ran tracking and model inference on the companion computer, tuned latency and throughput for a stable stream to the GCS, and structured perception, tracking, and vehicle-command interfaces as ROS nodes.</li>
-            <li><strong>Simulation and integration.</strong> Stood up multi-vehicle ArduPilot SITL on Ubuntu and used Wireshark and Docklight to troubleshoot serial, UDP, and hardware/software integration during lab and field network bring-up.</li>
+            <li>UAV Tracker and Planner</li><li>C2I</li><li>Mission Planner</li><li>.NET</li><li>Qt/C++</li><li>Electron</li><li>Cesium</li><li>HUD / PFD</li>
           </ul>
         </article>
-
-        <article class="role-block">
-          <header class="role-head">
-            <div>
-              <h3>Software Engineer — Ground Control Software and Autopilot</h3>
-              <p class="org">Pakistan Aeronautical Complex (PAC KAMRA) · Islamabad, Pakistan</p>
-            </div>
-            <p class="when">2016 – 2019</p>
-          </header>
+        <article>
+          <h3>C/C++ and embedded</h3>
           <ul>
-            <li><strong>UAV Tracker and Planner.</strong> Developed this desktop ground-control application in Borland C++ for UAV tracking and mission planning.</li>
-            <li><strong>Simulation.</strong> Worked on software-in-the-loop and hardware-in-the-loop (SITL and HITL) using JSBSim, X-Plane, and FlightGear.</li>
-            <li><strong>Autopilot.</strong> Assisted development of an autopilot from scratch, together with the ground-control applications used to operate it.</li>
-            <li><strong>Manned aircraft.</strong> Worked with the Dynon autopilot and Dynon primary flight display to enable the autopilot feature on the Super Mushshak.</li>
+            <li>Borland C++</li><li>Keil</li><li>FreeRTOS</li><li>ESP32</li><li>STM32</li><li>CUAVv5</li><li>UART</li><li>I2C</li><li>SPI</li><li>PWM</li>
           </ul>
         </article>
-      </section>
+        <article>
+          <h3>Flight control</h3>
+          <ul>
+            <li>ArduPilot</li><li>MAVLink v2</li><li>pymavlink</li><li>Dynon</li><li>Gimbal</li><li>Payload control</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Communications</h3>
+          <ul>
+            <li>Long-range RF</li><li>Mesh</li><li>BVLOS</li><li>Ethernet/IP</li><li>CAN</li><li>UDP</li><li>WebSocket</li><li>RSA MAVLink</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Standards and security</h3>
+          <ul>
+            <li>STANAG 4586</li><li>NATO interoperability</li><li>MAVLink v1/v2</li><li>HMAC-SHA256</li><li>MBSE</li><li>RSA mission files</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Platforms and test</h3>
+          <ul>
+            <li>Ubuntu</li><li>Windows</li><li>Jetson</li><li>VIM3 Pro</li><li>Raspberry Pi</li><li>ROS</li><li>SITL / HITL</li><li>JSBSim</li><li>X-Plane</li><li>FlightGear</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-      <section class="closing" aria-labelledby="education-heading">
-        <div>
-          <h2 id="education-heading">Education</h2>
+    <section class="section" id="systems">
+      <div class="wrap">
+        <div class="sec-head"><span>04</span><i></i><span>built</span></div>
+        <h2>Systems</h2>
+        <p class="body">Named systems from the CV. The full write-up is in the experience section.</p>
+      </div>
+      <div class="rail">
+        <article class="system">
+          <p>01</p>
+          <h3>SERBC2I</h3>
+          <p>Ground-control software built in .NET for live command and control.</p>
+          <span>.NET · GCS</span>
+        </article>
+        <article class="system">
+          <p>02</p>
+          <h3>UAV Tracker and Planner</h3>
+          <p>Desktop tracking and mission-planning application in Borland C++.</p>
+          <span>Borland C++ · planning</span>
+        </article>
+        <article class="system">
+          <p>03</p>
+          <h3>Cesium operator app</h3>
+          <p>Electron map, Tornado MAVLink-to-web bridge, and PySide6 HUD/PFD prototypes.</p>
+          <span>Electron · Cesium · Qt</span>
+        </article>
+        <article class="system">
+          <p>04</p>
+          <h3>ESP32 companion</h3>
+          <p>MAVLink system id 42, custom SSAU dialect, v2 signing, and HTTP/OTA.</p>
+          <span>ESP32 · MAVLink</span>
+        </article>
+        <article class="system">
+          <p>05</p>
+          <h3>ECU dashboard</h3>
+          <p>Engine dashboard for 125 cc, 178 cc, and 550 cc UAV engines.</p>
+          <span>ECU · MAVLink</span>
+        </article>
+        <article class="system">
+          <p>06</p>
+          <h3>Mission-file security</h3>
+          <p>Mission-file data on the autopilot secured with RSA encryption.</p>
+          <span>RSA · autopilot</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="education">
+      <div class="sec-head"><span>05</span><i></i><span>background</span></div>
+      <h2>Education</h2>
+      <div class="edu">
+        <article>
+          <p>2015</p>
           <h3>Bachelor of Science in Computer Science</h3>
           <p>National Textile University (NTU), Faisalabad, Pakistan</p>
-          <p class="when">2015</p>
+        </article>
+        <article>
+          <p>languages</p>
+          <h3>English — fluent</h3>
+          <p>Arabic — intermediate</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="contact">
+      <div class="sec-head"><span>06</span><i></i><span>link</span></div>
+      <h2>Contact</h2>
+      <div class="contact">
+        <div class="term">
+          <div class="term__bar"><i></i><i></i><i></i><span>contact — ghazanfar</span></div>
+          <div class="term__body">
+            <p><span class="ps">$</span> contact --ghazanfar</p>
+            <p class="dim"># Riyadh, Saudi Arabia</p>
+            <dl>
+              <dt>phone</dt><dd><a href="tel:+966580381134">+966 58 038 1134</a></dd>
+              <dt>mail</dt><dd><a href="mailto:net_ali@outlook.com">net_ali@outlook.com</a></dd>
+              <dt>github</dt><dd><a href="https://github.com/Ghazanfar373">github.com/Ghazanfar373</a></dd>
+              <dt>pdf</dt><dd><a href="CV_Muhammad_Ghazanfar_Ali_UAV_GCS_2026.pdf" download>Download CV</a></dd>
+            </dl>
+            <p><span class="ps">$</span> <span class="caret">▍</span></p>
+          </div>
         </div>
-        <div>
-          <h2 id="languages-heading">Languages</h2>
-          <ul class="languages">
-            <li>English — fluent</li>
-            <li>Arabic — intermediate</li>
-          </ul>
+        <div class="contact__side">
+          <p>Sr. Software Engineer at Serb Advanced Industries. Ground control, payloads, and the link between the aircraft and the operator.</p>
+          <a class="btn btn--primary" href="mailto:net_ali@outlook.com">Discuss a role <span>→</span></a>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Track. Command. Fly.</p>
+    <div>
+      <span>Muhammad Ghazanfar Ali</span>
+      <a href="#top">↑ back to top</a>
+    </div>
+  </footer>
+  <script src="main.js"></script>
 </body>
 </html>

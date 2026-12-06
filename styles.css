@@ -1,0 +1,277 @@
+:root {
+  --ink: #1b3a4b;
+  --body: #24343d;
+  --muted: #5c6b73;
+  --paper: #f3f0e8;
+  --sheet: #faf8f4;
+  --line: #ddd6c8;
+  --accent: #8d4b32;
+  --serif: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: "Instrument Sans", "Segoe UI", sans-serif;
+  --sidebar: 18.5rem;
+  --measure: 42rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: white;
+  padding: 0.4rem 0.7rem;
+  z-index: 2;
+}
+
+.skip:focus { top: 1rem; }
+
+.page {
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, var(--measure));
+  gap: 3.5rem;
+  width: min(72rem, calc(100% - 3rem));
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+
+.identity {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+}
+
+.mark {
+  margin: 0 0 1.25rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2.55rem;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.role {
+  margin: 1rem 0 0;
+  color: var(--ink);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.place {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.contact {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact li { margin: 0.35rem 0; }
+
+a {
+  color: var(--ink);
+  text-underline-offset: 0.16em;
+}
+
+a:hover { color: var(--accent); }
+
+.pdf {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--ink);
+  color: var(--sheet);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pdf:hover {
+  background: var(--accent);
+  color: white;
+}
+
+main section { margin-top: 2.6rem; }
+
+main section:first-child { margin-top: 0.35rem; }
+
+h2 {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.lead { margin: 0; }
+
+.skills {
+  margin: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills dt {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+.role-block { margin-top: 1.6rem; }
+
+.role-block + .role-block {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.role-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.org,
+.when {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.when {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.role-block ul {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-block li {
+  position: relative;
+  margin: 0.75rem 0 0;
+  padding-left: 0.95rem;
+}
+
+.role-block li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.closing {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 2rem;
+  margin-top: 2.6rem;
+  padding-top: 0.2rem;
+}
+
+.languages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languages li + li { margin-top: 0.25rem; }
+
+@media (max-width: 980px) {
+  .page {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: min(46rem, calc(100% - 2rem));
+    padding-top: 1.5rem;
+  }
+
+  .identity { position: static; }
+
+  h1 { font-size: 2.7rem; max-width: 16ch; }
+
+  .skills div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+
+@media (max-width: 640px) {
+  .role-head { flex-direction: column; gap: 0.25rem; }
+  .when { white-space: normal; }
+  .closing { grid-template-columns: 1fr; gap: 1.6rem; }
+  h1 { font-size: 2.35rem; }
+}
+
+@media print {
+  body { background: white; font-size: 11pt; }
+  .page {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .identity { position: static; margin-bottom: 1.2rem; }
+  .pdf, .skip { display: none; }
+  a { color: inherit; text-decoration: none; }
+  .role-block, .skills div { break-inside: avoid; }
+}
